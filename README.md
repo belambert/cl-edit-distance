@@ -12,16 +12,16 @@ For example, to compute the distance between two sequences:
     (edit-distance:distance '(1 2 3 4 5) '(2 3 4 5 6))
 
 To compute the sequence of edit operations needed to convert sequence
-1 into sequence two, use the `diff` function
+1 into sequence 2, use the `diff` function
 
     (edit-distance:diff '(1 2 3 4 5) '(2 3 4 5 6))
 
-That will return two values a structure, as follows, and the distance.
+That returns two values: the edit path, as follows, and the distance.
 
     ((:DELETION 1 NIL) (:MATCH 2 2) (:MATCH 3 3) (:MATCH 4 4) (:MATCH 5 5) (:INSERTION NIL 6))
     2
 
-That structure can be printed more readibly with the `FORMAT-DIFF`
+That structure can be printed more readably with the `FORMAT-DIFF`
 function
 
     (edit-distance:format-diff *path*)
@@ -60,7 +60,7 @@ Tests run in CI on every push to `main` and on pull requests. To run them locall
 TODO
 ----
 - Make `insertions-and-deletions` handle `NIL` elements.
-- Test on more Lisp implementations in CI (abcl, ccl, clisp, cmucl).
+- Test on more Lisp implementations in CI (abcl, clisp, cmucl).
 
 ---
 Released under the [MIT License](LICENSE.txt).
