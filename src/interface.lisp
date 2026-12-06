@@ -29,8 +29,8 @@
 			 (test 'equal)
 			 (prefix1 "seq1")
 			 (prefix2 "seq2")
-			 (suffix1 "")
-			 (suffix2 ""))
+			 (suffix1 nil)
+			 (suffix2 nil))
   "Print a human readable 'diff' of the two sequences to the given stream (standard out by default).
    Optionally prefixes and suffixes of each line can be printed for easier identification and
    analysis."

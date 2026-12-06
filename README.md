@@ -32,8 +32,8 @@ Or, you can compute the diff and print it readably together by calling `PRINT-DI
 
 which will print a result like this:
 
-    seq1: 1 2 3 4 5 * []
-    seq2: * 2 3 4 5 6 []
+    seq1: 1 2 3 4 5 * 
+    seq2: * 2 3 4 5 6 
 
 Substitutions are shown in square brackets (so `"foo1"` and `"foo2"`
 print as `f o o [1]` and `f o o [2]`), and insertions and deletions
