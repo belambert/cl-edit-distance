@@ -5,7 +5,6 @@
 
 (defpackage :edit-distance-tests
   (:use :common-lisp
-	:cl-user
         :edit-distance
         :lisp-unit)
   (:export :run))
@@ -67,3 +66,16 @@
 (define-test test-print-gaps
   (assert-equal (format nil "seq1: 1   2 3 4 5 *** []~%seq2: *** 2 3 4 5 6   []~%")
                 (printed '(1 2 3 4 5) '(2 3 4 5 6))))
+
+(define-test test-insertions-and-deletions-substitution
+  ;; A substitution counts as both an insertion and a deletion.
+  (assert-equal '((x) b) (insertions-and-deletions '(a b c) '(a x c))))
+
+(define-test test-insertions-and-deletions-insertion
+  (assert-equal '((x)) (insertions-and-deletions '(a b c) '(a b x c))))
+
+(define-test test-insertions-and-deletions-deletion
+  (assert-equal '(nil b) (insertions-and-deletions '(a b c) '(a c))))
+
+(define-test test-insertions-and-deletions-identical
+  (assert-equal '(nil) (insertions-and-deletions '(a b c) '(a b c))))
