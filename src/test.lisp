@@ -5,7 +5,6 @@
 
 (defpackage :edit-distance-tests
   (:use :common-lisp
-	:cl-user
         :edit-distance
         :lisp-unit)
   (:export :run))
