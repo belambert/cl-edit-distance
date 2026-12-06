@@ -59,7 +59,6 @@ Tests run in CI on every push to `main` and on pull requests. To run them locall
 
 TODO
 ----
-- Default the `format-diff` prefixes to `seq1` and `seq2` like `print-diff`.
 - Make `insertions-and-deletions` handle `NIL` elements.
 - Test on more Lisp implementations in CI (abcl, ccl, clisp, cmucl).
 

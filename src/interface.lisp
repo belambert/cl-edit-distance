@@ -46,7 +46,7 @@
 (defun insertions-and-deletions (seq1 seq2 &key (test 'equal))
   (compute-insertions-and-deletions seq1 seq2 :test test))
 
-(defun format-diff (path &key (file-stream t) prefix1 prefix2 suffix1 suffix2)
+(defun format-diff (path &key (file-stream t) (prefix1 "seq1") (prefix2 "seq2") suffix1 suffix2)
   "Print a human readable 'diff' of the two sequences to the given stream (standard out by default).
    Optionally prefixes and suffixes of each line can be printed for easier identification and
    analysis."

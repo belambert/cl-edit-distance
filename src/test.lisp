@@ -32,7 +32,8 @@
   (multiple-value-bind (path distance)
       (diff '(0 1 2 3) '(1 2 4 5))
     (assert-equal distance 3)
-    (format-diff path)))
+    (assert-equal (format nil "seq1: 0 1 2 * [3] ~%seq2: * 1 2 4 [5] ~%")
+                  (formatted path))))
 
 (define-test test-arrays
     (let ((result (distance #(1 2 3) #(1 2 4))))
@@ -46,7 +47,12 @@
   (multiple-value-bind (path distance)
       (diff "0123" "1245")
     (assert-equal distance 3)
-    (format-diff path)))
+    (assert-equal (format nil "seq1: 0 1 2 * [3] ~%seq2: * 1 2 4 [5] ~%")
+                  (formatted path))))
+
+(defun formatted (path &rest args)
+  (with-output-to-string (out)
+    (apply #'format-diff path :file-stream out args)))
 
 (defun printed (seq1 seq2 &rest args)
   (with-output-to-string (out)
@@ -75,6 +81,13 @@
 (define-test test-print-suffix
   (assert-equal (format nil "seq1: 1 2 [3] [a]~%seq2: 1 2 [4] [b]~%")
                 (printed '(1 2 3) '(1 2 4) :suffix1 "a" :suffix2 "b")))
+
+(define-test test-format-diff-default-labels
+  (let ((path (diff '(1 2 3) '(1 2 4))))
+    (assert-equal (format nil "seq1: 1 2 [3] ~%seq2: 1 2 [4] ~%")
+                  (formatted path))
+    (assert-equal (printed '(1 2 3) '(1 2 4))
+                  (formatted path))))
 
 (define-test test-distance-over-100k-elements
   (assert-equal 100001 (distance (make-string 100001 :initial-element #\a) "b")))
