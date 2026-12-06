@@ -41,6 +41,16 @@ are shown as asterisks. Several options are available to the
 `FORMAT-DIFF` and `PRINT-DIFF` to print a prefix and suffix for each
 line.
 
+To get just the elements that differ, use `INSERTIONS-AND-DELETIONS`
+(`seq1 seq2 &key (test 'equal)`). It returns a cons `(insertions
+. deletions)`: the elements of sequence 2 that were inserted and the
+elements of sequence 1 that were deleted. A substitution counts on
+both sides, as an insertion of the sequence 2 element and a deletion
+of the sequence 1 element:
+
+    (edit-distance:insertions-and-deletions '(a b c) '(a x c))
+    => ((X) B)
+
 Additionally, other equality functions can be used, so this evaluates
 to a distance of zero:
 

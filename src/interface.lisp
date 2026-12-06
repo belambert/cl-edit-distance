@@ -3,8 +3,7 @@
 (in-package :edit-distance)
 
 (defun compute-insertions-and-deletions (seq1 seq2 &key (test 'equal))
-  "Return a cons that points to two lists.  The first is a list of the insertions;
-   The second is a list of deletions."
+  "Return (INSERTIONS . DELETIONS); a substitution counts on both sides."
   (let* ((path (levenshtein-distance seq1 seq2 :return-path t :test test))
 	 (non-matches (remove :match path :key 'first)) ;; get rid of all the matches, b/c they weren't missed or erroneous...
 	 (deletions (mapcar 'second non-matches))
@@ -44,6 +43,7 @@
     (values)))
 
 (defun insertions-and-deletions (seq1 seq2 &key (test 'equal))
+  "Return (INSERTIONS . DELETIONS) from SEQ1 to SEQ2; a substitution counts as both."
   (compute-insertions-and-deletions seq1 seq2 :test test))
 
 (defun format-diff (path &key (file-stream t) (prefix1 "seq1") (prefix2 "seq2") suffix1 suffix2)
