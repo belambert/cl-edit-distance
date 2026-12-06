@@ -71,3 +71,31 @@
 (define-test test-print-aligns-custom-test
   (assert-equal (format nil "seq1: 5  []~%seq2: 15 []~%")
                 (printed '(5) '(15) :test (lambda (x y) (= (mod x 10) (mod y 10))))))
+
+(define-test test-distance-over-100k-elements
+  (assert-equal 100001 (distance (make-string 100001 :initial-element #\a) "b")))
+
+(define-test test-distance-empty
+  (assert-equal 0 (distance "" ""))
+  (assert-equal 2 (distance "" "ab"))
+  (assert-equal 2 (distance "ab" ""))
+  (assert-equal 3 (distance '() '(1 2 3))))
+
+(define-test test-diff-empty
+  (multiple-value-bind (path distance)
+      (diff "" "ab")
+    (assert-equal '((:insertion nil #\a) (:insertion nil #\b)) path)
+    (assert-equal 2 distance))
+  (multiple-value-bind (path distance)
+      (diff "ab" "")
+    (assert-equal '((:deletion #\a nil) (:deletion #\b nil)) path)
+    (assert-equal 2 distance)))
+
+(define-test test-distance-custom-test
+  (assert-equal 0 (distance '("ONE" "TWO") '("one" "two") :test 'string-equal))
+  (assert-equal 2 (distance '("ONE" "TWO") '("one" "two"))))
+
+(define-test test-non-simple-input
+  (let ((v (make-array 3 :adjustable t :fill-pointer 3 :initial-contents '(1 2 3))))
+    (assert-equal 1 (distance v #(1 2 4)))
+    (assert-equal 1 (nth-value 1 (diff v #(1 2 4))))))

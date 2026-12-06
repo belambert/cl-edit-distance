@@ -59,7 +59,6 @@ Tests run in CI on every push to `main` and on pull requests. To run them locall
 
 TODO
 ----
-- Remove the 100,000 element limit in the fast distance path.
 - Default the `format-diff` prefixes to `seq1` and `seq2` like `print-diff`.
 - Make `insertions-and-deletions` handle `NIL` elements.
 - Remove unused functions: `compute-alignment`, `edit-distance`, and `sequence-diff`.
