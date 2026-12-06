@@ -14,11 +14,11 @@
     ;; Check trivial cases
     (cond ((= 0 n) (return-from levenshtein-distance-fast m))
 	  ((= 0 m) (return-from levenshtein-distance-fast n)))
-    (let ((error-col (make-array column-height :element-type '(integer 0 100000)))
-	  (error-col-previous (make-array column-height :element-type '(integer 0 100000)))
-	  (match-col (make-array column-height :element-type '(integer 0 100000) :initial-element 0))
-	  (match-col-previous (make-array column-height :element-type '(integer 0 100000) :initial-element 0)))
-      (declare ((simple-array (integer 0 100000)) error-col error-col-previous match-col match-col-previous))
+    (let ((error-col (make-array column-height :element-type 'fixnum))
+	  (error-col-previous (make-array column-height :element-type 'fixnum))
+	  (match-col (make-array column-height :element-type 'fixnum :initial-element 0))
+	  (match-col-previous (make-array column-height :element-type 'fixnum :initial-element 0)))
+      (declare ((simple-array fixnum) error-col error-col-previous match-col match-col-previous))
       ;; We need to store only two columns---the current one that is being built and the previous one      
       ;; Fill the the first column:
       (dotimes (i column-height)

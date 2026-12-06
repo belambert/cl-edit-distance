@@ -71,3 +71,6 @@
 (define-test test-print-aligns-custom-test
   (assert-equal (format nil "seq1: 5  []~%seq2: 15 []~%")
                 (printed '(5) '(15) :test (lambda (x y) (= (mod x 10) (mod y 10))))))
+
+(define-test test-distance-over-100k-elements
+  (assert-equal 100001 (distance (make-string 100001 :initial-element #\a) "b")))
