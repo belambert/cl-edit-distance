@@ -5,7 +5,6 @@
 
 (defpackage :edit-distance-tests
   (:use :common-lisp
-	:cl-user
         :edit-distance
         :lisp-unit)
   (:export :run))
@@ -116,3 +115,16 @@
   (let ((v (make-array 3 :adjustable t :fill-pointer 3 :initial-contents '(1 2 3))))
     (assert-equal 1 (distance v #(1 2 4)))
     (assert-equal 1 (nth-value 1 (diff v #(1 2 4))))))
+
+(define-test test-insertions-and-deletions-substitution
+  ;; a substitution counts as both an insertion and a deletion
+  (assert-equal '((x) b) (insertions-and-deletions '(a b c) '(a x c))))
+
+(define-test test-insertions-and-deletions-insertion
+  (assert-equal '((x)) (insertions-and-deletions '(a b c) '(a b x c))))
+
+(define-test test-insertions-and-deletions-deletion
+  (assert-equal '(nil b) (insertions-and-deletions '(a b c) '(a c))))
+
+(define-test test-insertions-and-deletions-identical
+  (assert-equal '(nil) (insertions-and-deletions '(a b c) '(a b c))))
