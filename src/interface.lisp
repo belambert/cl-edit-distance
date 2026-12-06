@@ -2,9 +2,6 @@
 
 (in-package :edit-distance)
 
-(defun compute-alignment (s1 s2 &key (test 'equal))
-  (levenshtein-distance s1 s2 :test test :return-path t))
-
 (defun compute-insertions-and-deletions (seq1 seq2 &key (test 'equal))
   "Return a cons that points to two lists.  The first is a list of the insertions;
    The second is a list of deletions."
@@ -15,16 +12,6 @@
     (setf deletions (delete nil deletions))
     (setf insertions (delete nil insertions))
     (cons insertions deletions)))
-
-(defun sequence-diff (seq1 seq2 &key (file-stream t) (test 'equal) prefix1 prefix2 suffix1 suffix2)
-  "Print a human readable 'diff' of the two sequences to the given stream (standard out by default).
-   Optionally prefixes and suffixes of each line can be printed for easier identification and
-   analysis."
-  (let ((path (levenshtein-distance seq1 seq2 :return-path t :test test)))
-    (print-differences path :file-stream file-stream :prefix1 prefix1 :prefix2 prefix2 :suffix1 suffix1 :suffix2 suffix2)))
-
-(defun edit-distance (s1 s2 &key (test 'equal) (return-path nil))
-  (levenshtein-distance s1 s2 :test test :return-path return-path))
 
 ;;;;;;;;;;;; Use these... ;;;;;;;;;;;
 

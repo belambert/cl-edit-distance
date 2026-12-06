@@ -61,7 +61,6 @@ TODO
 ----
 - Default the `format-diff` prefixes to `seq1` and `seq2` like `print-diff`.
 - Make `insertions-and-deletions` handle `NIL` elements.
-- Remove unused functions: `compute-alignment`, `edit-distance`, and `sequence-diff`.
 - Test on more Lisp implementations in CI (abcl, ccl, clisp, cmucl).
 
 ---
